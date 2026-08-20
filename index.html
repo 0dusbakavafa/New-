@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MunnizX - Ecosystem</title>
+    <!-- Tailwind CSS para um design limpo e moderno -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts & Lucide Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #050505;
+            color: #f9fafb;
+            overflow-x: hidden;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+        .glass-panel {
+            background: rgba(15, 15, 15, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(239, 68, 68, 0.15);
+        }
+        .glow-effect {
+            box-shadow: 0 0 50px -15px rgba(239, 68, 68, 0.3);
+        }
+        .btn-gradient {
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-gradient:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px -4px rgba(239, 68, 68, 0.45);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .transition-all-smooth {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-red-600 selection:text-white">
+
+    <!-- OVERLAY DE AVISO DO NAVEGADOR (Exibido apenas fora do Google, Chrome e Safari) -->
+    <div id="browser-warning-overlay" class="fixed inset-0 z-50 flex items-center justify-center p-6 bg-black/85 backdrop-blur-xl transition-opacity duration-700 opacity-0 hidden">
+        <div class="glass-panel p-6 md:p-8 rounded-3xl max-w-md w-full text-center glow-effect border border-red-600/30 animate-fade-in">
+            <div class="inline-flex p-3 rounded-2xl bg-red-600/10 text-red-500 mb-4 border border-red-600/20">
+                <i data-lucide="compass" class="w-7 h-7"></i>
+            </div>
+            <p class="text-gray-200 text-sm md:text-base leading-relaxed">
+                <span class="text-red-500 font-bold">Toque</span> nos “3 pontinhos” acima, e abra-o no <span class="text-red-500 font-bold">navegador</span> para que seja feito o processo corretamente.
+            </p>
+        </div>
+    </div>
+
+    <!-- Fundo dinâmico leve -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="absolute -top-40 -left-40 w-96 h-96 bg-red-600/10 rounded-full blur-3xl animate-pulse"></div>
+        <div class="absolute top-1/2 -right-40 w-96 h-96 bg-red-900/10 rounded-full blur-3xl animate-pulse" style="animation-delay: 2s;"></div>
+    </div>
+
+    <!-- MODAL / TELA DE BOAS-VINDAS (Pergunta Inicial) -->
+    <div id="welcome-modal" class="fixed inset-0 z-40 flex items-center justify-center p-4 bg-black/90 backdrop-blur-md transition-all-smooth">
+        <div class="glass-panel p-8 md:p-12 rounded-3xl max-w-xl w-full text-center glow-effect animate-fade-in">
+            
+            <!-- Caixa elegante com fundo escuro para a pergunta -->
+            <div class="bg-black/70 border border-neutral-900 p-6 rounded-2xl mb-6 shadow-inner flex flex-col items-center">
+                <div class="inline-flex p-3 rounded-2xl bg-red-600/10 text-red-500 mb-4 border border-red-600/20">
+                    <i data-lucide="search" class="w-7 h-7"></i>
+                </div>
+                <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight text-white mb-2">O que você procura hoje?</h1>
+                <p class="text-gray-400 text-sm md:text-base">Faça a sua melhor escolha.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <button onclick="selectCategory('apps')" class="group relative flex flex-col items-center p-6 rounded-2xl bg-black/60 hover:bg-red-600/15 border border-neutral-900 hover:border-red-600/40 transition-all-smooth">
+                    <div class="p-4 rounded-xl bg-red-600/10 text-red-500 group-hover:scale-110 transition-transform mb-3">
+                        <i data-lucide="smartphone" class="w-6 h-6"></i>
+                    </div>
+                    <span class="font-semibold text-lg">HeadTrick</span>
+                    <span class="text-xs text-gray-400 mt-1">Compatibilidade: Android & iOS</span>
+                </button>
+
+                <button onclick="selectCategory('files')" class="group relative flex flex-col items-center p-6 rounded-2xl bg-black/60 hover:bg-red-600/15 border border-neutral-900 hover:border-red-600/40 transition-all-smooth">
+                    <div class="p-4 rounded-xl bg-red-600/10 text-red-500 group-hover:scale-110 transition-transform mb-3">
+                        <i data-lucide="folder-archive" class="w-6 h-6"></i>
+                    </div>
+                    <span class="font-semibold text-lg">Arquivos</span>
+                    <span class="text-xs text-gray-400 mt-1">Compatibilidade: iOS</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTEÚDO PRINCIPAL DO SITE -->
+    <div id="main-content" class="hidden relative z-10 flex flex-col min-h-screen opacity-0 transition-opacity duration-500">
+        
+        <!-- Header / Navbar -->
+        <header class="border-b border-red-950/40 glass-panel sticky top-0 z-30">
+            <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+                <div class="flex items-center space-x-3 cursor-pointer group" onclick="resetSelection()">
+                    <div class="w-10 h-10 rounded-xl bg-red-600 flex items-center justify-center font-bold text-lg shadow-lg shadow-red-600/30 text-white group-hover:scale-105 transition-transform">M</div>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button onclick="resetSelection()" class="text-xs text-gray-400 hover:text-white transition-colors flex items-center space-x-1 bg-black/80 px-3 py-2 rounded-lg border border-neutral-900 hover:border-red-600/40">
+                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                        <span>Trocar</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Body / Vitrine de Produtos -->
+        <main class="flex-grow max-w-7xl w-full mx-auto px-6 py-12">
+            
+            <div class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4 animate-fade-in">
+                <div>
+                    <h2 id="section-title" class="text-3xl font-extrabold tracking-tight">Vitrine</h2>
+                    <p id="section-subtitle" class="text-gray-400 text-sm mt-1">Explore os melhores itens disponíveis para você.</p>
+                </div>
+                <div class="relative w-full md:w-72">
+                    <i data-lucide="search" class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500"></i>
+                    <input type="text" id="search-input" oninput="filterProducts()" placeholder="Buscar produto..." class="w-full bg-black/80 border border-neutral-900 rounded-xl pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:border-red-600 transition-colors text-white placeholder-gray-500">
+                </div>
+            </div>
+
+            <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Inserido via JavaScript -->
+            </div>
+
+            <div id="request-box" class="hidden mt-10 glass-panel p-8 rounded-3xl border border-red-600/20 relative overflow-hidden animate-fade-in">
+                <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-red-600/10 rounded-full blur-xl pointer-events-none"></div>
+                <div class="flex flex-col md:flex-row items-center justify-between gap-6 relative z-10">
+                    <div class="flex items-start space-x-4">
+                        <div class="p-3.5 rounded-2xl bg-red-600/10 text-red-500 border border-red-600/20 shrink-0">
+                            <i data-lucide="help-circle" class="w-7 h-7"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold text-white mb-1">Não encontrou o que queria?</h4>
+                            <p class="text-gray-400 text-sm">Procura por algo específico não visto aqui? Clique no botão ao lado e solicite o que procura!</p>
+                        </div>
+                    </div>
+                    <a href="https://wa.me/5516982088747?text=Ol%C3%A1%2C%20quais%20outros%20produtos%20eu%20posso%20estar%20adquirindo%20com%20voc%C3%AA%3F%20Eu%20gostaria%20de%20saber" target="_blank" class="w-full md:w-auto py-3 px-6 rounded-xl btn-gradient text-white text-sm font-bold shadow-lg shadow-red-600/25 flex items-center justify-center space-x-2 shrink-0 text-center">
+                        <i data-lucide="message-square-plus" class="w-4 h-4"></i>
+                        <span>Solicitar</span>
+                    </a>
+                </div>
+            </div>
+
+            <div id="no-results" class="hidden text-center py-16">
+                <div class="inline-flex p-4 rounded-2xl bg-black border border-neutral-900 text-gray-400 mb-4">
+                    <i data-lucide="search-x" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-1">Nenhum produto encontrado</h3>
+                <p class="text-gray-400 text-sm">Tente buscar por outro termo na categoria atual.</p>
+            </div>
+
+        </main>
+
+        <footer class="border-t border-red-950/40 py-8 text-center text-xs text-gray-500">
+            <p>&copy; 2026 MunnizX. Todos os direitos reservados.</p>
+        </footer>
+    </div>
+
+    <!-- MODAL DE CHECKOUT / ADQUIRIR -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/90 backdrop-blur-sm transition-all-smooth opacity-0">
+        <div class="glass-panel p-8 rounded-3xl max-w-md w-full relative glow-effect transform scale-95 transition-all-smooth" id="checkout-box">
+            <button onclick="closeCheckout()" class="absolute top-5 right-5 text-gray-400 hover:text-white bg-black/60 p-2 rounded-full border border-neutral-800 transition-colors">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+            <div class="inline-flex p-3 rounded-2xl bg-red-600/10 text-red-500 mb-4 border border-red-600/20">
+                <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+            </div>
+            <span class="text-xs uppercase tracking-wider text-red-500 font-semibold block mb-1">Checkout Seguro</span>
+            <h3 id="checkout-product-name" class="text-2xl font-bold mb-2">Nome do Produto</h3>
+            <p id="checkout-product-desc" class="text-gray-400 text-sm mb-6">Descrição detalhada do item selecionado.</p>
+            
+            <div class="bg-black/80 border border-neutral-900 p-4 rounded-2xl mb-6 flex items-center justify-between">
+                <span class="text-sm text-gray-400">Valor Total:</span>
+                <span id="checkout-product-price" class="text-2xl font-extrabold text-white">R$ 0,00</span>
+            </div>
+
+            <a id="checkout-whatsapp-btn" href="#" target="_blank" onclick="closeCheckout()" class="w-full py-3.5 px-4 rounded-xl btn-gradient text-white font-bold text-sm tracking-wide shadow-lg shadow-red-600/25 flex items-center justify-center space-x-2 text-center">
+                <i data-lucide="lock" class="w-4 h-4"></i>
+                <span>Finalizar Aquisição</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- MODAL DE COMPATIBILIDADE -->
+    <div id="compatibility-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/90 backdrop-blur-sm transition-all-smooth opacity-0">
+        <div class="glass-panel p-8 md:p-10 rounded-3xl max-w-lg w-full relative glow-effect text-center transform scale-95 transition-all-smooth" id="compatibility-box">
+            <button onclick="closeCompatibilityModal()" class="absolute top-5 right-5 text-gray-400 hover:text-white bg-black/60 p-2 rounded-full border border-neutral-800 transition-colors">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+            <div class="inline-flex p-3.5 rounded-2xl bg-red-600/10 text-red-500 mb-4 border border-red-600/20">
+                <i data-lucide="shield-check" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-3 text-white">Compatibilidade do Sistema</h3>
+            <p class="text-gray-300 text-sm md:text-base leading-relaxed bg-black/80 border border-neutral-900 p-5 rounded-2xl mb-6">
+                iOS 12.0 ao 14.X e iOS 15.0 á 17.3.1 (arm64e), iOS 15.0 á 18.7.1, 26.0 á 26.X (A12/A13) & iOS 15.0 á 18.7.1 (arm64) + iOS 27.0 beta 4.
+            </p>
+            <button onclick="closeCompatibilityModal()" class="w-full py-3 px-4 rounded-xl btn-gradient text-white font-bold text-sm tracking-wide shadow-lg shadow-red-600/25 flex items-center justify-center space-x-2">
+                <i data-lucide="check" class="w-4 h-4"></i>
+                <span>Entendido</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Scripts de Interação -->
+    <script>
+        lucide.createIcons();
+
+        // Verificação inteligente de navegador (Google, Chrome e Safari iOS)
+        window.addEventListener('load', () => {
+            const ua = navigator.userAgent || navigator.vendor || window.opera;
+            
+            // Identifica se é o app do Google, Chrome ou Safari no iOS
+            const isGoogleApp = /GSA\//i.test(ua);
+            const isChrome = /CriOS/i.test(ua) || (/Chrome/i.test(ua) && !/Edge|OPR|SamsungBrowser/i.test(ua));
+            const isSafariIOS = /Safari/i.test(ua) && /i<p>Phone|iPad|iPod/i.test(ua) && !/CriOS|FxiOS|OPiOS|GSA/i.test(ua);
+            const isDesktopSafari = /Safari/i.test(ua) && !/Chrome|Chromium|Android/i.test(ua);
+
+            const isAllowedBrowser = isGoogleApp || isChrome || isSafariIOS || isDesktopSafari;
+
+            // Se NÃO estiver em um navegador permitido, exibe o aviso por 3 segundos
+            if (!isAllowedBrowser) {
+                const overlay = document.getElementById('browser-warning-overlay');
+                if (overlay) {
+                    overlay.classList.remove('hidden');
+                    setTimeout(() => {
+                        overlay.style.opacity = '1';
+                    }, 10);
+
+                    setTimeout(() => {
+                        overlay.style.opacity = '0';
+                        setTimeout(() => {
+                            overlay.style.display = 'none';
+                        }, 700);
+                    }, 3000);
+                }
+            }
+        });
+
+        const catalogData = {
+            apps: {
+                title: "Veja os produtos abaixo:",
+                subtitle: "", 
+                items: [
+                    { 
+                        name: "HeadTrick MunnizX", 
+                        desc: "(Permanente). - OB (54):", 
+                        price: "R$ 19,99", 
+                        icon: "layout-dashboard", 
+                        tag: "Disponível:", 
+                        showCompatBtn: false,
+                        whatsappUrl: "https://wa.me/5516982088747?text=Ol%C3%A1%20eu%20desejo%20adquirir%20o%20melhor%20%28HeadTrick%29%20do%20cen%C3%A1rio%21%20Como%20fa%C3%A7o%20para%20adquirir%3F"
+                    }
+                ]
+            },
+            files: {
+                title: "Veja os produtos abaixo:",
+                subtitle: "Todos os produtos abaixo são para iOS.", 
+                items: [
+                    { 
+                        name: "HS Alto:", 
+                        desc: "OB (54):", 
+                        price: "R$ 42,99", 
+                        icon: "file-code", 
+                        tag: "Disponível:", 
+                        showCompatBtn: true,
+                        whatsappUrl: "https://wa.me/5516982088747?text=Ol%C3%A1%20eu%20desejo%20adquirir%20o%20melhor%20%28HS%20Alto%29%20do%20cen%C3%A1rio%21%20Como%20fa%C3%A7o%20para%20adquirir%3F"
+                    },
+                    { 
+                        name: "HS Pescoço:", 
+                        desc: "OB (54):", 
+                        price: "R$ 42,99", 
+                        icon: "file-code", 
+                        tag: "Disponível:", 
+                        showCompatBtn: true,
+                        whatsappUrl: "https://wa.me/5516982088747?text=Ol%C3%A1%20eu%20desejo%20adquirir%20o%20melhor%20%28HS%20Pesco%C3%A7o%29%20do%20cen%C3%A1rio%21%20Como%20fa%C3%A7o%20para%20adquirir%3F"
+                    },
+                    { 
+                        name: "HS Alto + Antena:", 
+                        desc: "OB (54):", 
+                        price: "R$ 49,99", 
+                        icon: "file-code", 
+                        tag: "Disponível:", 
+                        showCompatBtn: true,
+                        whatsappUrl: "https://wa.me/5516982088747?text=Ol%C3%A1%20eu%20desejo%20adquirir%20o%20melhor%20%28HS%20Alto%20%2B%20Antena%29%20do%20cen%C3%A1rio%21%20Como%20fa%C3%A7o%20para%20adquirir%3F"
+                    },
+                    { 
+                        name: "HS Pescoço + Antena:", 
+                        desc: "OB (54):", 
+                        price: "R$ 49,99", 
+                        icon: "file-code", 
+                        tag: "Disponível:", 
+                        showCompatBtn: true,
+                        whatsappUrl: "https://wa.me/5516982088747?text=Ol%C3%A1%20eu%20desejo%20adquirir%20o%20melhor%20%28HS%20Pesco%C3%A7o%20%2B%20Antena%29%20do%20cen%C3%A1rio%21%20Como%20fa%C3%A7o%20para%20adquirir%3F"
+                    },
+                    { 
+                        name: "HS Peito:", 
+                        desc: "OB (54):", 
+                        price: "R$ 42,99", 
+                        icon: "file-code", 
+                        tag: "Disponível:", 
+                        showCompatBtn: true,
+                        whatsappUrl: "https://wa.me/5516982088747?text=Ol%C3%A1%20eu%20desejo%20adquirir%20o%20melhor%20%28HS%20Peito%29%20do%20cen%C3%A1rio%21%20Como%20fa%C3%A7o%20para%20adquirir%3F"
+                    },
+                    { 
+                        name: "Holograma (Armas):", 
+                        desc: "OB (54):", 
+                        price: "R$ 29,99", 
+                        icon: "file-code", 
+                        tag: "Disponível:", 
+                        showCompatBtn: true,
+                        whatsappUrl: "https://wa.me/5516982088747?text=Ol%C3%A1%20eu%20desejo%20adquirir%20o%20melhor%20%28Holograma%20%28Armas%29%29%20do%20cen%C3%A1rio%21%20Como%20fa%C3%A7o%20para%20adquirir%3F"
+                    },
+                    { 
+                        name: "Holograma (Corpo):", 
+                        desc: "OB (54):", 
+                        price: "R$ 29,99", 
+                        icon: "file-code", 
+                        tag: "Disponível:", 
+                        showCompatBtn: true,
+                        whatsappUrl: "https://wa.me/5516982088747?text=Ol%C3%A1%20eu%20desejo%20adquirir%20o%20melhor%20%28Holograma%20%28Corpo%29%29%20do%20cen%C3%A1rio%21%20Como%20fa%C3%A7o%20para%20adquirir%3F"
+                    }
+                ]
+            }
+        };
+
+        let currentCategoryKey = 'apps';
+
+        function selectCategory(category) {
+            currentCategoryKey = category;
+            document.getElementById('search-input').value = ''; 
+            renderProducts(catalogData[category].items);
+
+            const modal = document.getElementById('welcome-modal');
+            const mainContent = document.getElementById('main-content');
+            const data = catalogData[category];
+            const requestBox = document.getElementById('request-box');
+
+            document.getElementById('section-title').innerText = data.title;
+            document.getElementById('section-subtitle').innerText = data.subtitle;
+
+            if (category === 'files') {
+                requestBox.classList.remove('hidden');
+            } else {
+                requestBox.classList.add('hidden');
+            }
+
+            modal.style.opacity = '0';
+            setTimeout(() => {
+                modal.style.display = 'none';
+                mainContent.classList.remove('hidden');
+                setTimeout(() => {
+                    mainContent.style.opacity = '1';
+                }, 20);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 300);
+        }
+
+        function renderProducts(itemsToRender) {
+            const grid = document.getElementById('products-grid');
+            const noResults = document.getElementById('no-results');
+            grid.innerHTML = '';
+
+            if (itemsToRender.length === 0) {
+                noResults.classList.remove('hidden');
+                return;
+            } else {
+                noResults.classList.add('hidden');
+            }
+
+            itemsToRender.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = "glass-panel p-6 rounded-2xl hover:border-red-600/40 transition-all-smooth flex flex-col justify-between animate-fade-in";
+                card.style.animationDelay = `${index * 0.05}s`;
+                
+                let compatButtonHtml = '';
+                if (item.showCompatBtn) {
+                    compatButtonHtml = `
+                        <button onclick="openCompatibilityModal()" class="w-full mb-3 py-2 px-3 rounded-xl bg-black/90 hover:bg-red-600/15 border border-neutral-900 hover:border-red-600/40 text-gray-300 hover:text-red-400 text-xs font-medium transition-all-smooth flex items-center justify-center space-x-1.5">
+                            <i data-lucide="info" class="w-3.5 h-3.5 text-red-500"></i>
+                            <span>Veja se seu iOS, é compatível:</span>
+                        </button>
+                    `;
+                }
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="p-3 rounded-xl bg-red-600/10 text-red-500 border border-red-600/20">
+                                <i data-lucide="${item.icon}" class="w-6 h-6"></i>
+                            </div>
+                            <span class="text-xs px-2.5 py-1 rounded-full bg-black text-gray-300 border border-neutral-900">${item.tag}</span>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2">${item.name}</h3>
+                        <p class="text-gray-400 text-sm mb-6">${item.desc}</p>
+                    </div>
+                    <div>
+                        ${compatButtonHtml}
+                        <div class="flex items-center justify-between mb-4 pt-3 border-t border-neutral-900">
+                            <span class="text-xs text-gray-400 uppercase tracking-wider">Preço</span>
+                            <span class="text-lg font-extrabold text-white">${item.price}</span>
+                        </div>
+                        <button onclick="openCheckout('${item.name.replace(/'/g, "\\'")}', '${item.desc.replace(/'/g, "\\'")}', '${item.price}', '${item.whatsappUrl}')" class="w-full py-2.5 px-4 rounded-xl btn-gradient text-white text-sm font-semibold shadow-lg shadow-red-600/20 flex items-center justify-center space-x-2">
+                            <span>Adquirir Agora</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            lucide.createIcons();
+        }
+
+        function filterProducts() {
+            const query = document.getElementById('search-input').value.toLowerCase().trim();
+            const allItems = catalogData[currentCategoryKey].items;
+
+            const filtered = allItems.filter(item => 
+                item.name.toLowerCase().includes(query) || 
+                item.desc.toLowerCase().includes(query) || 
+                item.tag.toLowerCase().includes(query)
+            );
+
+            renderProducts(filtered);
+        }
+
+        function resetSelection() {
+            const modal = document.getElementById('welcome-modal');
+            const mainContent = document.getElementById('main-content');
+
+            mainContent.style.opacity = '0';
+            setTimeout(() => {
+                mainContent.classList.add('hidden');
+                modal.style.display = 'flex';
+                modal.style.opacity = '0';
+                setTimeout(() => {
+                    modal.style.opacity = '1';
+                }, 20);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 300);
+        }
+
+        function openCheckout(name, desc, price, whatsappUrl) {
+            document.getElementById('checkout-product-name').innerText = name;
+            document.getElementById('checkout-product-desc').innerText = desc;
+            document.getElementById('checkout-product-price').innerText = price;
+            
+            const whatsappBtn = document.getElementById('checkout-whatsapp-btn');
+            whatsappBtn.href = whatsappUrl;
+            
+            const modal = document.getElementById('checkout-modal');
+            const box = document.getElementById('checkout-box');
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => {
+                modal.style.opacity = '1';
+                box.classList.remove('scale-95');
+                box.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeCheckout() {
+            const modal = document.getElementById('checkout-modal');
+            const box = document.getElementById('checkout-box');
+            
+            modal.style.opacity = '0';
+            box.classList.remove('scale-100');
+            box.classList.add('scale-95');
+            
+            setTimeout(() => {
+                modal.classList.remove('flex');
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        function openCompatibilityModal() {
+            const modal = document.getElementById('compatibility-modal');
+            const box = document.getElementById('compatibility-box');
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => {
+                modal.style.opacity = '1';
+                box.classList.remove('scale-95');
+                box.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeCompatibilityModal() {
+            const modal = document.getElementById('compatibility-modal');
+            const box = document.getElementById('compatibility-box');
+            
+            modal.style.opacity = '0';
+            box.classList.remove('scale-100');
+            box.classList.add('scale-95');
+            
+            setTimeout(() => {
+                modal.classList.remove('flex');
+                modal.classList.add('hidden');
+            }, 300);
+        }
+    </script>
+</body>
+</html>
